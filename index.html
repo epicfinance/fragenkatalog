@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Fragenkatalog Partnerprozess</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Stornofabrik-Look: fast schwarz, ein Rot, Versalien in der Display-Schrift. Bewusst nur dunkel. */
+:root{
+  color-scheme:dark;
+  --bg:#0A0A0A; --surface:#161616; --surface2:#1F1F1F; --rule:#2A2A2A;
+  --fg:#FFFFFF; --fg2:#BFBFBF; --fg3:#8A8A8A;
+  --red:#B71C1C; --redhot:#E04848; --redsoft:#2A1010; --bone:#F5F2EE;
+  --f-display:"Oswald","Arial Narrow",Arial,sans-serif;
+  --f-body:"Work Sans",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 132px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--redhot);outline-offset:2px}
+
+header.hero{padding-block:36px 24px;background:radial-gradient(ellipse at 20% 0%,#4A0A0A 0%,#0A0A0A 70%)}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--redhot)}
+h1{font:700 clamp(2.4rem,9vw,3.6rem)/.95 var(--f-display);text-transform:uppercase;letter-spacing:.01em;margin:10px 0 12px;text-wrap:balance}
+.lead{color:var(--fg2);max-width:60ch;margin:0}
+.meta{margin-top:14px;font-size:.85rem;color:var(--fg3)}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{padding-block:10px;display:grid;gap:10px}
+.searchrow{display:flex;gap:8px}
+.search{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--rule);border-radius:4px;padding:10px 12px}
+.search::placeholder{color:var(--fg3)}
+.fav{border:1px solid var(--rule);background:var(--surface2);border-radius:4px;padding:0 12px;font-weight:600;font-size:.9rem;white-space:nowrap;cursor:pointer}
+.fav[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;color:var(--fg2);border:1px solid var(--rule);border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:500;white-space:nowrap}
+.chips a:hover{color:var(--fg);border-color:var(--fg3)}
+
+main{padding-block:8px 64px}
+section.kap{padding-top:28px}
+.kaphead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:3px solid var(--red);padding-bottom:6px;margin-bottom:6px}
+.kaphead h2{font:700 1.7rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.kaphead span{font-size:.8rem;color:var(--fg3);white-space:nowrap}
+.kapsub{color:var(--fg3);font-size:.88rem;margin:6px 0 4px}
+ol.fragen{list-style:none;margin:0;padding:0}
+ol.fragen li{display:grid;grid-template-columns:2.2rem 1fr auto;gap:6px;align-items:start;padding:11px 0;border-bottom:1px solid var(--rule)}
+.nr{font:500 .85rem/1.6 var(--f-display);color:var(--fg3);font-variant-numeric:tabular-nums}
+.q{min-width:0;font-size:1.02rem}
+.q small{display:block;color:var(--fg3);font-size:.82rem;margin-top:2px}
+.star{border:0;background:transparent;color:var(--fg3);font-size:1.15rem;line-height:1;padding:4px 2px 4px 8px;cursor:pointer}
+.star[aria-pressed="true"]{color:var(--redhot)}
+li.hinweis{grid-template-columns:1fr;background:var(--redsoft);border-left:3px solid var(--red);border-bottom:0;padding:10px 12px;margin:8px 0;border-radius:0 4px 4px 0;color:var(--bone);font-size:.92rem}
+li.hinweis b{color:var(--redhot);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;display:block;margin-bottom:2px}
+mark{background:var(--red);color:var(--fg);border-radius:2px;padding:0 2px}
+.leer{color:var(--fg3);text-align:center;padding:40px 0}
+footer{color:var(--fg3);font-size:.8rem;padding-block:24px 40px;border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Kaderschmiede · Partnerprozess</div>
+  <h1>Die Macht der Fragen</h1>
+  <p class="lead">Der Fragenkatalog für Partnergespräche. Ein PP wird nicht überredet. Er findet über deine Fragen seine eigenen Gründe.</p>
+  <div class="meta">Fragensammlung von Jan Mähser · <span id="anzahl"></span></div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <div class="searchrow">
+    <input class="search" id="suche" type="search" placeholder="Frage suchen, z. B. Ziel, Angst, Geld" aria-label="Fragen durchsuchen">
+    <button class="fav" id="nurFav" aria-pressed="false">★ Meine</button>
+  </div>
+  <nav class="chips" id="chips" aria-label="Kapitel"></nav>
+</div></div>
+
+<main class="wrap" id="liste"></main>
+<footer class="wrap">Tipp: Mit ★ markierst du die Fragen, die du üben willst. „★ Meine“ zeigt nur die. Die Auswahl bleibt in deinem Browser.</footer>
+
+<script>
+const H = t => ({h: t});
+const KAPITEL = [
+ {id:"tiefgang", t:"Fragensammlung", sub:"Gefühle, Motive, Ziele: die Fragen, die ins Gespräch führen.", f:[
+  "Wie fühlst du dich dabei?","Was denkst du darüber?","Was löst das in dir aus?","Warum?","Weshalb?","Wieso ist das so?",
+  "Was ist deine größte Angst?","Stell dir vor, du könntest diese Angst ablegen – was würde das Positives für dich mit sich bringen?",
+  "Was löst das in dir aus?","Hast du dir das damals so vorgestellt?","Wie hast du es dir vorgestellt?","Was ist dein größtes Lebensziel?",
+  "Wie vielen Menschen kannst du dich bedingungslos öffnen?","Was würdest du deinem Kind in deiner Situation gerade wünschen?",
+  "Würdest du deinem Kind einen Lebenstraum wünschen?","Wie ist es mit dir? Warum wünschst du dir dann keins?",
+  "Was verlierst du, wenn du dich festlegst?","Wie glücklich wirst du, wenn du dich niemals festlegst? (z. B. Beziehung)",
+  H("Festlegen bedeutet nicht für immer. Es kann auch für einen Zeitraum sein, um herauszufinden, ob es das Richtige ist."),
+  "Was macht dich glücklich?","Was macht deinen Mentor glücklich?","In welchen Momenten bist du glücklich?",
+  "Kannst du jemandem vergeben?","Kannst du ihm oder ihr vergeben?","Seit wann ist das so?","Liebst du dich?","Liebst du dein Kind?",
+  "Stell dir vor, du würdest dich genauso lieben wie deine Kinder – was würde das Positives für dich mit sich bringen?",
+  "Was sind deine privaten Ziele? → reale Kosten","Was bedeutet für dich Sicherheit?","Was bedeutet für dich Anerkennung?",
+  "Was bedeutet für dich Freiheit?","Was bedeutet für dich Gutes tun?","Was ist Liebe für dich?","Wovor schützt dich dein Verhalten?",
+  "Wovor schützt dich dein Ego?","Möchtest du, dass deine Kinder perfekt sind?","Was bedeutet perfekt?","Wer würde dir folgen, wenn du perfekt wärst?",
+  "Was hält dich davon ab?","Was denkst du über so einen Freund, der dich in eine Schublade steckt, wenn du ihn um Hilfe bittest?",
+  "Was denkst du über so einen Freund, der dich in eine Schublade steckt, wenn du ihm einen Mehrwert bietest?",
+  "Was denkst du über die Freundschaft, wenn dein Freund sich so verhält?","Was ist die Freundschaft wert?","Was würdest du an meiner Stelle machen?",
+  H("Wenn du keine Ziele hast, habe ich das Gefühl, dass ich – wenn ich dir helfe oder Druck mache – ein „scheiß Strukki“ bin, der es nur für sich selbst und sein Geld macht."),
+  "Was musst du an dir verändern, damit du deine Traumfrau findest?",
+  "Was hättest du, wenn du heute schon dein Ziel erfüllt hättest? Wie würdest du jetzt leben? Was würdest du jetzt machen?",
+  "Wie fühlt es sich an? Beschreibe, was es in dir auslöst.","Würdest du dafür loslaufen?","Was schätzt du an dieser Person? (Strategie für Akquise)",
+  "Wo fühlst du dich am meisten missverstanden?","Wie hast du das gemeint?","Was kannst du dadurch lernen?","Was ist ein gutes Gespräch für dich?",
+  "Was ist ein gutes Ergebnis für dich?","Bist du damit zufrieden?","Was ist deine Top-Erkenntnis? Sprich es aus.",
+  "Bist du bereit, alte Gewohnheiten aufzugeben, um Raum für neue zu schaffen?",
+  "Wie viele Erfolgsgeschichten musst du noch hören, bis du beginnst, endlich deine eigene zu schreiben?",
+  "Ist dir das wichtig?","Hast du dich damit schon mal beschäftigt?","Hast du dir darüber schon mal Gedanken gemacht?","Warum nicht?",
+  "Mal angenommen, du würdest heute 100 Mio. im Lotto gewinnen – was würdest du an deinem Leben verändern?","Wie würdest du dann leben?",
+  "Womit beschäftigst du dich sonst so in deiner Freizeit?","Welche Werte sind dir im Leben besonders wichtig?",
+  "Welche Fähigkeiten würdest du gerne noch erlangen?","Welche Hobbys würdest du gerne noch testen oder mehr ausleben?",
+  "Was bedeutet für dich Erfolg?","Wo siehst du dich in zehn Jahren?","Worauf willst du am Ende deines Lebens zurückblicken?",
+  "Worum geht es im Leben?","Verhandelst du gern?","Wohin wirst du dich in den nächsten 10 Jahren verändern?",
+  "Wie würde dein Alltag ohne Arbeit aussehen?","Für das Ausleben welcher Fantasie müsstest du zu viel riskieren?",
+  "Was möchtest du noch tun, bevor du stirbst?","Was bist du bereit, für das Erreichen deiner Ziele aufzugeben und zu geben?",
+  "Was würdest du tun, wenn du nicht scheitern könntest?",
+  "Welcher Ratschlag hat nie seinen Wert verloren oder hat in deinem Leben eine große Bedeutung?",
+  "Wie viel % deines Potenzials nutzt du bislang in deinem Berufsleben?","Mit wie viel % (0–100) bewertest du deine persönliche Glücksbilanz in deiner aktuellen Karriere?","Was würdest du deinem Kind für die nächsten Jahre raten, wenn es sich in deiner beruflichen Situation befinden würde?","Würdest du es rückwirkend betrachtet bereuen, wenn deine aktuelle Arbeit die letzte Karrierestation innerhalb deines Lebens wäre?","Welche Gedanken haben dich bislang von einer Veränderung hin zur Verbesserung abgehalten?","Angenommen, es gäbe eine Möglichkeit, dir nebenberuflich etwas aufzubauen, womit du dein Einkommen innerhalb von 5 Jahren verdoppelst – würdest du diese Chance ergreifen?","Was waren bisher deine größten Herausforderungen im Leben?","Wie hast du diese für dich gelöst?","Welches Projekt würdest du starten, wenn du wüsstest, dass du nicht scheitern kannst?","Welche 3 Persönlichkeiten (auch aus der Vergangenheit) würdest du als Gast zum Essen nach Hause einladen?","Stell dir einen perfekten Tag vor – wie würde der aussehen?","Wofür bist du in deinem bisherigen Leben am dankbarsten?","Wenn du auf deine Erziehung zurückblickst und eine Sache ändern könntest – welche wäre das?","Stell dir vor, du würdest morgen mit einer neuen Fähigkeit oder Eigenschaft aufwachen – welche wäre das?","Was ist eine falsche Annahme, die Menschen über dich treffen?","An welche deiner Persönlichkeitsmerkmale sollten sich deine Kinder für immer erinnern?","Wenn dir eine Wahrsagerin die Wahrheit über deine Zukunft vorhersagen könnte – was würdest du wissen wollen?","Was wolltest du schon immer machen, was du bisher nicht getan hast?","Was ist der bisher größte Erfolg in deinem Leben?","Was ist für dich in einer Freundschaft das Wichtigste?","Wenn du dir die schönsten Momente in deinem Leben vorstellst – was ist deine schönste Erinnerung?","Stell dir vor, du wüsstest mit Sicherheit, dass du in einem Jahr stirbst – würdest du etwas an deinem Lebensstil ändern? Was und warum?","Worüber sollte man keine Witze machen?","Was fällt dir leicht, das anderen schwerfällt?","Wie viele Jahre kannst du dir „kaufen“, wenn du nun 24 Monate dafür investierst? (Front-loaded Business bei KW)"]},
+ {id:"angestellte", t:"Partnerskript: Angestellte", f:[
+  "Was machst du?","Wie sieht das bei dir aus, z. B. bei der BASF, SAP …? Hat man da transparente Karrierechancen?",
+  "In welchem Alter hat man bei euch im Unternehmen Personalverantwortung? Ab wann hat man 10–20 Mitarbeiter unter seiner Führung?",
+  "Wie oft setzt sich dein Chef pro Woche mit deinen individuellen Zielen auseinander? (Mentor hochpromoten)",
+  "Wie stark wirst du von deinem Chef gefördert?","Seid ihr auch alle privat befreundet und geht zusammen feiern?",
+  "Ist es bei euch in der Abteilung auch so, dass ihr ein junges, dynamisches Team seid?",
+  "Trägst du schon in deinen jungen Jahren Verantwortung in deinem Unternehmen?",
+  "Hast du die Möglichkeit, schnell aufzusteigen? Habt ihr klar definierte Ziele, wie man in drei Jahren 10–20 Mitarbeiter führt?",
+  "Kennst du die Art von Kollegen, die sich jeden Tag den Arsch aufreißen, immer pünktlich kommen, eine Stunde länger arbeiten – und die Art von Leuten, die weniger machen, kurz vor knapp alles abliefern und trotzdem genauso viel verdienen? Ist das fair? Ich finde es fairer, nach Leistung bezahlt zu werden – wie siehst du das?",
+  "Kennst du Chefs, die immer mehr verlangen, als sie selbst leisten?","Wann verdient man bei euch sechsstellig?"]},
+ {id:"studenten", t:"Partnerskript: Studenten", f:[
+  "Was machst du?","Welcher Studiengang?","Welches Semester?","Hast du auch Professor XY gehabt?","Was interessiert dich am meisten?",
+  "Hast du schon mal ein Praktikum gemacht?","Wie setzt du dich von der Masse an Studenten ab?","Wo hast du bisher Praxiserfahrung gesammelt?",
+  "Wie hat es dir gefallen, dein Praktikum oder deine Werkstudententätigkeit?","Wo soll die Reise mal hingehen?",
+  "Welche Ziele hast du mit deinem Studium?","Hast du dir schon mal Gedanken gemacht, etwas Eigenes aufzubauen?",
+  "Hast du dir schon mal über Unternehmertum Gedanken gemacht?",
+  H("Sagt der Student auf die Frage nach seinen Zielen „keine Ahnung“: „Ich habe mir zuerst Gedanken gemacht, wo ich hin will, und dann, welche Ausbildung oder Zusatzqualifikation ich brauche.“ (Marcel Spinnler PR-Story)"),
+  "Wie sieht es bei euch an der Uni oder im Studiengang aus – wie stark wird bei euch auf Unternehmertum, auf etwas Eigenes eingegangen? Ich habe das Gefühl, dass wir an unserer Uni zu Angestellten für Großkonzerne ausgebildet werden. Ich kenne da ein Buch von einem erfolgreichen Unternehmer, der das beschreibt – kann ich dir mal ausleihen."]},
+ {id:"einstellung", t:"Einstellungsgespräche", f:[
+  "Was ist der bisher größte Erfolg in deinem Leben?","Warum sollte ich mit dir arbeiten?","Welche 3 Gründe sprechen dagegen, mit dir zu arbeiten?",
+  "Was bringst du mit, das von Vorteil für uns sein kann?","Warum möchtest du in die Selbstständigkeit?",
+  "Hier geht es um Vertrieb – was sind 3 Motive, die dich in den Vertrieb ziehen?",
+  "Wie sollten die Rahmenbedingungen für die Zusammenarbeit von deiner Seite aussehen?","Wie gehst du mit Rückschlägen und Niederlagen um?",
+  "Wie viel Zeit bist du bereit, pro Woche aufzuwenden?","Was findest du cooler – Sicherheit oder Risiko?"]},
+ {id:"kunden", t:"Fragen Kunden", f:[
+  "Was ist dir wichtiger: die Beziehung zu deinem jetzigen Berater oder die finanzielle Zukunft deiner Familie?"]},
+ {id:"geld", t:"Fragen über Geld", f:[
+  "Wie würdest du deinen eigenen Umgang mit Geld beschreiben?","Wem würdest du die PIN deines Kontos verraten?",
+  "Wie offen sprichst du über dein Gehalt bzw. deine Finanzen?","Was fühlst du, wenn du an Geld denkst?",
+  "Einladen oder eingeladen werden – womit fühlst du dich wohler?","Wofür gibst du gern Geld aus und wofür ungern?",
+  "Hast du dich wegen Geld schon einmal gestritten? Wenn ja, mit wem und worum ging es?",
+  "Wen würdest du eher um Geld bitten: Freunde, Familie oder eine Bank?","Inwiefern spielen Geldsorgen in deinem Alltag eine Rolle?",
+  "Wie geht es dir, wenn du an deine finanzielle Zukunft denkst?","Was würdest du tun, wenn du für Geld nicht arbeiten müsstest?",
+  "Wie sehr beeinflussen Gehalt und finanzielle Sicherheit deine Entscheidungen rund um Ausbildung und Beruf?",
+  "Was bedeutet finanzielle Freiheit für dich?","Hast du Angst vor Altersarmut?","Was ist bei Ausgaben dein „Guilty Pleasure“?",
+  "Was war dein unangenehmster Geldmoment?","Wovon hängt ab, ob du einer bettelnden Person Geld gibst?",
+  "Gibt es einen negativen Gedanken zum Thema Geld, den du gern aus deinem Kopf streichen würdest?",
+  "Was ist für dich Luxus, und welche Rolle spielt Geld dabei?","Wie alt warst du, als Geld das erste Mal eine Rolle für dich gespielt hat?",
+  "Welche Rolle spielt Geld in deinem Leben?","Über welches Geldthema würdest du gerne noch mehr lernen?",
+  "Welcher Kauf hat dich zuletzt glücklich gemacht?","Wie fühlst du dich mit deinem aktuellen Kontostand?",
+  "Hast du schon einmal geklaut? Wie hat sich das angefühlt?","Gab bzw. gibt es in deiner Familie Konflikte, bei denen Geld im Mittelpunkt steht?",
+  "Wie oft guckst du auf deinen Kontostand?","Weißt du, wie viel Geld du jeden Monat ausgibst?",
+  "Wie hoch müsste eine zusätzliche Zahlung sein, damit du auf deinen Jahresurlaub verzichten würdest?",
+  "Wofür gibst du am meisten Geld aus?","Weißt du, was die Menschen in deinem direkten Umfeld verdienen?",
+  "Wo würdest du dich auf einer Skala von arm bis reich einordnen?","Wann hast du mal so richtig Geld aus dem Fenster geworfen?",
+  "Wie viel Geld brauchst du, um zufrieden zu sein?","Was war bisher deine höchste Ausgabe?",
+  "Wie war die finanzielle Situation deiner Familie in deiner Kindheit?","Sparen oder Ausgeben – was ist dir lieber?",
+  "Ab wann würdest du jemanden als reich bezeichnen?","Welchen teuren Traum würdest du dir einmal gerne erfüllen?",
+  "Geld leihen oder verleihen – was ist dir lieber?","Spendest du manchmal? Wenn ja, wie viel und wohin?",
+  "Kannst du es dir erlauben, vorzusorgen?","Was hättest du gern, kannst es dir aber gerade noch nicht leisten?",
+  "Wirst du erben? Wenn ja, was?","Wie viel Geld hast du monatlich übrig?","Wofür hast du als Kind gespart?",
+  "Was war dein bestbezahlter und dein schlechtestbezahlter Job?","Wie viel ist dein Outfit wert?","Wie wichtig sind dir Statussymbole?",
+  "Kann man auch zu viel Geld sparen?","Was würdest du tun, wenn du plötzlich pleite wärst?",
+  "Warum fällt es vielen Menschen schwer, über Geld zu sprechen?","Welche Einstellung hättest du gerne zu Geld?",
+  "Verdirbt Geld den Charakter?","Wie entsteht Inflation?","Was ist deiner Meinung nach ein gerechter Mindestlohn?",
+  "Was wäre dein Wunscheinkommen?","Weißt du, was 1 Liter Milch gerade kostet?","Glaubst du, Menschen mit mehr Geld sind erfolgreicher?",
+  "Was erwartest du von deiner Bank?","Fördert der Besitz von Geld die Zufriedenheit oder die Gier nach mehr?",
+  "Was aus dieser Welt würdest du gerne für alle kostenlos machen?","Was ist aus deiner Sicht ein hohes und was ein geringes Einkommen?",
+  "Wie viel Taschengeld sollte ein 10-jähriges Kind bekommen?","Sind Menschen selbst schuld, wenn sie arm oder reich sind?",
+  "Was würdest du deinen Kindern über Geld beibringen?","Inwiefern unterscheidet sich dein Verhalten zu Geld von dem deiner Eltern?",
+  "Wäre eine Welt gerechter, wenn alle gleich viel Geld hätten?",
+  "Wie gern zahlst du Steuern? Hast du dich schon mal damit beschäftigt, wie du Steuern sparen oder für dich nutzen kannst?",
+  "Was würdest du alles für 10 Millionen tun?","Du bist einen Tag Finanzminister – was würdest du tun?",
+  "Wurdest du früher für deine Leistungen mit Geld belohnt? Hat dich das angespornt?","Wie sehr achtest du beim Einkaufen auf den Preis?"]}
+];
+
+const LS = "fragenkatalog-favoriten";
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem(LS) || "[]")); } catch {}
+const saveFavs = () => { try { localStorage.setItem(LS, JSON.stringify([...favs])); } catch {} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+let nurFav = false, suche = "";
+
+const gesamt = KAPITEL.reduce((n, k) => n + k.f.filter(x => typeof x === "string").length, 0);
+document.getElementById("anzahl").textContent = `${gesamt} Fragen in ${KAPITEL.length} Kapiteln`;
+document.getElementById("chips").innerHTML = KAPITEL.map(k => `<a href="#${k.id}">${esc(k.t)}</a>`).join("");
+
+function markiere(text){
+  const safe = esc(text);
+  if (!suche) return safe;
+  const n = norm(safe), q = norm(suche);
+  let out = "", i = 0, p;
+  while ((p = n.indexOf(q, i)) > -1){ out += safe.slice(i, p) + "<mark>" + safe.slice(p, p + q.length) + "</mark>"; i = p + q.length; }
+  return out + safe.slice(i);
+}
+function render(){
+  const q = norm(suche);
+  let html = "", treffer = 0;
+  KAPITEL.forEach(k => {
+    let nr = 0, rows = "";
+    k.f.forEach(x => {
+      if (typeof x !== "string"){
+        if (!q && !nurFav) rows += `<li class="hinweis"><b>Hinweis</b>${esc(x.h)}</li>`;
+        return;
+      }
+      nr++;
+      const key = k.id + ":" + nr;
+      if (nurFav && !favs.has(key)) return;
+      if (q && !norm(x).includes(q)) return;
+      treffer++;
+      rows += `<li><span class="nr">${nr}</span><span class="q">${markiere(x)}</span><button class="star" data-key="${key}" aria-pressed="${favs.has(key)}" aria-label="${favs.has(key) ? "Aus meinen Fragen entfernen" : "Zu meinen Fragen"}">${favs.has(key) ? "★" : "☆"}</button></li>`;
+    });
+    if (!rows || rows.indexOf('class="star"') < 0) return;
+    const anz = k.f.filter(x => typeof x === "string").length;
+    html += `<section class="kap" id="${k.id}"><div class="kaphead"><h2>${esc(k.t)}</h2><span>${anz} Fragen</span></div>${k.sub && !q && !nurFav ? `<p class="kapsub">${esc(k.sub)}</p>` : ""}<ol class="fragen">${rows}</ol></section>`;
+  });
+  if (!treffer) html = `<p class="leer">${nurFav ? "Noch keine Fragen markiert. Tipp auf ☆ neben einer Frage." : "Keine Frage gefunden."}</p>`;
+  document.getElementById("liste").innerHTML = html;
+}
+document.getElementById("liste").addEventListener("click", e => {
+  const b = e.target.closest(".star"); if (!b) return;
+  const k = b.dataset.key;
+  favs.has(k) ? favs.delete(k) : favs.add(k); saveFavs();
+  const on = favs.has(k);
+  b.setAttribute("aria-pressed", on); b.textContent = on ? "★" : "☆";
+  b.setAttribute("aria-label", on ? "Aus meinen Fragen entfernen" : "Zu meinen Fragen");
+  if (nurFav && !on) render();
+});
+document.getElementById("suche").addEventListener("input", e => { suche = e.target.value.trim(); render(); });
+document.getElementById("nurFav").addEventListener("click", e => { nurFav = !nurFav; e.currentTarget.setAttribute("aria-pressed", nurFav); render(); });
+render();
+</script>
+
+</body>
+</html>
